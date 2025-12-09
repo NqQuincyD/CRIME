@@ -1,0 +1,376 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics Dashboard - Crime Rate Forecasting System{% endblock %}
+
+{% block extra_css %}
+<style>
+    .chart-container {
+        position: relative;
+        height: 400px;
+        margin-bottom: 2rem;
+    }
+    .stat-card {
+        transition: transform 0.2s;
+    }
+    .stat-card:hover {
+        transform: translateY(-5px);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5 pt-4">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="display-5 fw-bold text-dark mb-4">
+                <i class="fas fa-chart-bar me-3 text-primary"></i>Analytics Dashboard
+            </h1>
+            <p class="lead text-muted mb-5">Comprehensive crime analysis and insights for data-driven decision making.</p>
+        </div>
+    </div>
+
+    <!-- Key Statistics -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="card stat-card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-exclamation-triangle text-danger display-4 mb-3"></i>
+                    <h3 class="fw-bold text-danger">2,540</h3>
+                    <p class="text-muted mb-0">Critical Risk Cases</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-map-marker-alt text-warning display-4 mb-3"></i>
+                    <h3 class="fw-bold text-warning">20</h3>
+                    <p class="text-muted mb-0">Cities Monitored</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-dollar-sign text-success display-4 mb-3"></i>
+                    <h3 class="fw-bold text-success">$24.7K</h3>
+                    <p class="text-muted mb-0">Avg Financial Loss</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-clock text-info display-4 mb-3"></i>
+                    <h3 class="fw-bold text-info">45min</h3>
+                    <p class="text-muted mb-0">Avg Response Time</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row 1 -->
+    <div class="row g-4 mb-5">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Crime Trends Over Time</h5>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="crimeTrendsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="fas fa-pie-chart me-2"></i>Crime Type Distribution</h5>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="crimeTypeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row 2 -->
+    <div class="row g-4 mb-5">
+        <div class="col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-warning text-white">
+                    <h5 class="mb-0"><i class="fas fa-map me-2"></i>High-Risk Locations</h5>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="riskLocationsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="fas fa-clock me-2"></i>Crime by Time of Day</h5>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="timeOfDayChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Risk Level Analysis -->
+    <div class="row g-4 mb-5">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0"><i class="fas fa-shield-alt me-2"></i>Risk Level Analysis</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="chart-container">
+                                <canvas id="riskLevelChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="risk-summary">
+                                <h6 class="text-primary fw-bold mb-3">Risk Distribution</h6>
+                                <div class="risk-item d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge bg-success">Low</span>
+                                    <span class="fw-bold">2,505 (25.1%)</span>
+                                </div>
+                                <div class="risk-item d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge bg-warning">Medium</span>
+                                    <span class="fw-bold">2,505 (25.1%)</span>
+                                </div>
+                                <div class="risk-item d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge bg-danger">High</span>
+                                    <span class="fw-bold">2,450 (24.5%)</span>
+                                </div>
+                                <div class="risk-item d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge bg-dark">Critical</span>
+                                    <span class="fw-bold">2,540 (25.4%)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Insights and Recommendations -->
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0"><i class="fas fa-lightbulb me-2"></i>Key Insights</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li class="mb-3">
+                            <i class="fas fa-arrow-up text-danger me-2"></i>
+                            <strong>Cyber Crime</strong> shows the highest frequency at 6.7% of total crimes
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-map-marker-alt text-warning me-2"></i>
+                            <strong>Norton</strong> has the highest crime count among all monitored cities
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-clock text-info me-2"></i>
+                            <strong>Evening hours</strong> (6 PM - 12 AM) show peak crime activity
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-calendar text-success me-2"></i>
+                            <strong>Weekends</strong> account for 40% of all reported crimes
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-tasks me-2"></i>Recommendations</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li class="mb-3">
+                            <i class="fas fa-shield-alt text-primary me-2"></i>
+                            Increase patrol presence in high-risk areas during evening hours
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-users text-success me-2"></i>
+                            Deploy additional officers during weekend periods
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-laptop text-warning me-2"></i>
+                            Enhance cybersecurity measures for digital crime prevention
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-chart-line text-info me-2"></i>
+                            Implement real-time monitoring for critical risk areas
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Crime Trends Chart
+    const trendsCtx = document.getElementById('crimeTrendsChart').getContext('2d');
+    new Chart(trendsCtx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            datasets: [{
+                label: 'Crime Count',
+                data: [850, 920, 780, 950, 880, 920, 890, 940, 860, 980, 920, 890],
+                borderColor: '#0d6efd',
+                backgroundColor: 'rgba(13, 110, 253, 0.1)',
+                tension: 0.4,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+    // Crime Type Distribution Chart
+    const typeCtx = document.getElementById('crimeTypeChart').getContext('2d');
+    new Chart(typeCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Cyber Crime', 'Fraud', 'Domestic Violence', 'Murder', 'Assault', 'Others'],
+            datasets: [{
+                data: [6.7, 6.7, 6.5, 6.4, 6.3, 67.4],
+                backgroundColor: [
+                    '#dc3545',
+                    '#fd7e14',
+                    '#ffc107',
+                    '#198754',
+                    '#0dcaf0',
+                    '#6c757d'
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+
+    // Risk Locations Chart
+    const locationsCtx = document.getElementById('riskLocationsChart').getContext('2d');
+    new Chart(locationsCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Norton', 'Kwekwe', 'Ruwa', 'Marondera', 'Bulawayo'],
+            datasets: [{
+                label: 'Crime Count',
+                data: [533, 529, 526, 523, 522],
+                backgroundColor: '#ffc107'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+    // Time of Day Chart
+    const timeCtx = document.getElementById('timeOfDayChart').getContext('2d');
+    new Chart(timeCtx, {
+        type: 'bar',
+        data: {
+            labels: ['00-06', '06-12', '12-18', '18-24'],
+            datasets: [{
+                label: 'Crime Count',
+                data: [1200, 1800, 2200, 2800],
+                backgroundColor: '#0dcaf0'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+    // Risk Level Chart
+    const riskCtx = document.getElementById('riskLevelChart').getContext('2d');
+    new Chart(riskCtx, {
+        type: 'pie',
+        data: {
+            labels: ['Low', 'Medium', 'High', 'Critical'],
+            datasets: [{
+                data: [25.1, 25.1, 24.5, 25.4],
+                backgroundColor: [
+                    '#198754',
+                    '#ffc107',
+                    '#dc3545',
+                    '#212529'
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+});
+</script>
+{% endblock %}
